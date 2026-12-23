@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c3fd0">
+<title>Estúdio da Amália</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: single reading column; her studio's blue→green light as the one bold band; steps as real sequences */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --fg:#14201f; --muted:#56656a; --line:#d7e0e0;
+  --blue:#3a4fd8; --green:#14a37a; --clap:#c2410c; --cap:#e7d400; --capbg:#1a1f2b;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1516; --surface:#172021; --fg:#e6eeee; --muted:#9aaaae; --line:#2a3637;
+  --blue:#8b9bff; --green:#3fd3a2; --clap:#fb923c; --cap:#e7d400; --capbg:#0a0d12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1516; --surface:#172021; --fg:#e6eeee; --muted:#9aaaae; --line:#2a3637;
+  --blue:#8b9bff; --green:#3fd3a2; --clap:#fb923c; --cap:#e7d400; --capbg:#0a0d12; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:2.5rem;
+  background:linear-gradient(115deg,#2c3fd0 0%,#2a7fb8 45%,#12a679 100%);color:#fff}
+.hero .wrap{padding-block:0}
+.draft{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:6px 10px;border-radius:4px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;margin:1rem 0 .75rem;text-wrap:balance}
+.hero p{max-width:34em;margin:0;font-size:1.08rem;opacity:.95}
+h2{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.2;margin:3rem 0 .4rem;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 1.25rem}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+ol.steps>li::before{content:counter(s);font:700 1.1rem/2.2rem var(--display);width:2.2rem;height:2.2rem;text-align:center;border-radius:50%;background:var(--bg);color:var(--blue);border:1px solid var(--line)}
+ol.steps>li>div{min-width:0}
+ol.steps strong{display:block;font-weight:600}
+ol.steps p{margin:.2rem 0 0;color:var(--muted)}
+code,kbd{font-family:var(--mono);font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--fg)}
+.soon{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--clap);border:1px solid currentColor;border-radius:3px;padding:3px 6px;margin-left:6px;vertical-align:2px}
+/* recording timeline */
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 16px;overflow-x:auto}
+.track{display:flex;align-items:stretch;gap:6px;min-width:560px}
+.seg{border-radius:6px;padding:10px 10px;font-size:.85rem;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.seg b{font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px}
+.talk{background:color-mix(in srgb,var(--green) 16%,transparent);border:1px solid color-mix(in srgb,var(--green) 45%,transparent);flex:3}
+.err{background:color-mix(in srgb,var(--clap) 12%,transparent);border:1px dashed var(--clap);flex:2;text-decoration:line-through;text-decoration-color:var(--clap)}
+.err b{text-decoration:none}
+.pause{flex:.8;color:var(--muted);border:1px dotted var(--line);align-items:center;text-align:center}
+.clap{flex:0 0 auto;width:54px;background:var(--clap);color:#fff;align-items:center;text-align:center;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.rules{display:grid;gap:10px;margin-top:16px;padding:0;list-style:none}
+.rules li{padding-left:1.4rem;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--clap)}
+/* review mock */
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mock header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px/1.4 var(--mono);color:var(--muted)}
+.row{display:grid;grid-template-columns:7.5rem 1fr auto;gap:12px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{font:500 13px/1.5 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.row .q{min-width:0}
+.row .q small{display:block;color:var(--muted);font-size:.8rem}
+.chip{font:600 11px/1 var(--body);text-transform:uppercase;letter-spacing:.05em;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.auto{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.ask{background:color-mix(in srgb,var(--clap) 16%,transparent);color:var(--clap)}
+@media (max-width:520px){.row{grid-template-columns:1fr auto}.row .t{grid-column:1/-1}}
+/* preview mock */
+.pv{display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:16px;align-items:start}
+.phone{aspect-ratio:9/16;max-width:100%;border-radius:14px;background:linear-gradient(115deg,#2c3fd0,#12a679);position:relative;overflow:hidden;border:4px solid var(--capbg)}
+.phone .fig{position:absolute;left:28%;right:28%;bottom:0;top:34%;background:#111;border-radius:40% 40% 0 0}
+.phone .head{position:absolute;left:39%;right:39%;top:22%;aspect-ratio:1;border-radius:50%;background:#c99a7c}
+.phone .cap{position:absolute;left:8%;right:8%;top:58%;text-align:center;font:700 13px/1.15 var(--body);color:var(--cap);text-shadow:0 0 3px #000,0 0 3px #000}
+.phone .pop{position:absolute;left:10%;right:10%;top:6%;height:14%;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font:600 9px/1.2 var(--body);color:#222;padding:4px;text-align:center}
+.pv ul{margin:0;padding-left:1.1rem;display:grid;gap:6px}
+@media (max-width:480px){.pv{grid-template-columns:1fr}.phone{width:60%;margin:0 auto}}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;width:1%}
+.lic td:first-child{vertical-align:top;padding-top:14px}
+.tablebox{overflow-x:auto}
+/* future options */
+.future{display:grid;gap:14px}
+.future article{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;min-width:0}
+.future h3{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.25;margin:.6rem 0 .3rem;text-wrap:balance}
+.future p{margin:.3rem 0}
+.tag{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--green);border:1px solid currentColor;border-radius:3px;padding:3px 6px}
+ol.mini{margin:.8rem 0;padding-left:1.2rem;display:grid;gap:8px}
+.note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.7rem;margin-top:.8rem}
+.marco{margin-top:3rem;padding:20px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--blue)}
+.marco h2{margin-top:0}
+.marco p{margin:.3rem 0 0}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Seu estúdio de vídeo, editado com o Claude</h1>
+    <p>Você grava do jeito de sempre. O Claude corta, legenda, sugere imagens e escreve o post do blog. Você só assiste e aprova.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <h2>Preparação, uma vez só</h2>
+  <p class="lede">Uns 20 minutos, no seu computador Windows.</p>
+  <ol class="steps">
+    <li><div><strong>Crie sua conta no Claude</strong><p>Em <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. Precisa do plano Pro ou superior para usar o Claude Code.</p></div></li>
+    <li><div><strong>Instale o app do Claude para Windows</strong><p>Em <a href="https://claude.ai/download" target="_blank" rel="noopener">claude.ai/download</a>. Entre com a sua conta.</p></div></li>
+    <li><div><strong>Salve a pasta <code>Amalia Videos</code></strong><p>É o arquivo <code>Amalia-Videos.zip</code> que o Marco te mandou pelo WhatsApp. Baixe, clique com o botão direito e escolha <em>Extrair tudo</em> para <code>Documentos</code>. Dentro dela estão as pastas <code>brutos</code>, <code>imagens</code>, <code>prontos</code> e <code>posts</code>.</p></div></li>
+    <li><div><strong>No app do Claude, abra a pasta e digite <kbd>/configurar</kbd></strong><p>Na aba Code, clique para escolher uma pasta e selecione <code>Amalia Videos</code>, como quem abre um arquivo no Windows. Depois é só digitar. O Claude instala sozinho o que o editor precisa e explica cada passo. Se o Windows perguntar “Deseja permitir que este app faça alterações?”, responda sim. Quando ele disser que está tudo pronto, você já pode editar.</p></div></li>
+  </ol>
+
+  <h2>Como gravar</h2>
+  <p class="lede">A palma é o seu sinal para o Claude. Você já faz quase isso: quando erra, para e começa a frase de novo. Só falta a palma.</p>
+  <div class="tl" role="img" aria-label="Linha do tempo de uma gravação: palma no início, fala, erro, pausa, palma, a frase recomeçada, palma no fim">
+    <div class="track">
+      <div class="seg clap">👏</div>
+      <div class="seg talk"><b>Fala</b>“A pele pode revelar câncer de mama…”</div>
+      <div class="seg err"><b>Erro</b>“A importância do dermatologista é ter…”</div>
+      <div class="seg pause">pausa</div>
+      <div class="seg clap">👏</div>
+      <div class="seg talk"><b>Recomeça a frase</b>“A importância do dermatologista se faz…”</div>
+      <div class="seg clap">👏</div>
+    </div>
+    <div class="legend"><span>Laranja: o Claude corta</span><span>Verde: entra no vídeo</span></div>
+  </div>
+  <ul class="rules">
+    <li><strong>Uma palma no começo e uma no fim.</strong> Tudo antes e depois delas sai (“já tá gravando?”).</li>
+    <li><strong>Errou? Pausa, palma e recomece a frase inteira</strong>, desde a primeira palavra. Não retome do meio.</li>
+    <li><strong>Quer uma imagem num trecho?</strong> Diga em voz alta, por exemplo “imagem: manchete da novela”. O Claude corta essa fala e procura a imagem.</li>
+    <li>As pausas entre as frases você não precisa cortar. Elas encurtam sozinhas.</li>
+  </ul>
+
+  <h2>A cada vídeo novo</h2>
+  <p class="lede">Do bruto ao vídeo pronto, sempre na mesma ordem.</p>
+  <ol class="steps">
+    <li><div><strong>Coloque o vídeo bruto em <code>brutos</code></strong><p>Do jeito que saiu do celular. Se ele estiver em outro lugar, é só dizer ao Claude, por exemplo “o vídeo está em Downloads”, que ele traz para cá.</p></div></li>
+    <li><div><strong>Já tem imagens? Coloque em <code>imagens</code></strong><p>Prints de notícia, fotos clínicas suas, ilustrações. É opcional. O Claude usa as suas primeiro e só procura imagens para os trechos que ficarem sem nenhuma, sempre com a fonte e a licença para você aprovar.</p></div></li>
+    <li><div><strong>No app do Claude, abra a pasta <code>Amalia Videos</code> e digite <kbd>/editar-video</kbd></strong><p>Ou escreva normalmente: “edita o vídeo novo”. O Claude transcreve e encontra as palmas. Leva alguns minutos.</p></div></li>
+    <li><div><strong>Confira a lista de cortes</strong><p>Para cada corte ele mostra o que foi falado ali. Você responde “ok” ou “mantém esse trecho”.</p></div></li>
+    <li><div><strong>Assista à prévia no navegador</strong><p>Abre sozinha, já com legendas, cores e imagens. Peça ajustes com suas palavras: “a imagem da laranja entra mais cedo”, “corrige a legenda perimamilar”.</p></div></li>
+    <li><div><strong>Aprove e diga “pode renderizar”</strong><p>O vídeo final aparece em <code>prontos</code>, pronto para postar.</p></div></li>
+    <li><div><strong>Digite <kbd>/post</kbd> para o texto do blog</strong><p>O Claude escreve um artigo a partir do vídeo, com fontes e perguntas frequentes. Você revisa o conteúdo médico antes de publicar.</p></div></li>
+  </ol>
+
+  <h2>Como é a revisão dos cortes</h2>
+  <p class="lede">Exemplo real, do seu vídeo sobre a pele e o câncer de mama.</p>
+  <div class="mock">
+    <header><span>brutos/20261119_194216.mp4</span><span>3:23 → 2:12</span></header>
+    <div class="row"><span class="t">0:00 – 0:13</span><div class="q">“Pode fazer assim? O link? Tá bom. Já tá gravando?”<small>Antes da primeira palma</small></div><span class="chip auto">Corte</span></div>
+    <div class="row"><span class="t">2:11 – 2:17</span><div class="q">“…o corpo fala pra gente muito além do que a gente há.”<small>Frase recomeçada depois</small></div><span class="chip auto">Corte</span></div>
+    <div class="row"><span class="t">2:22 – 2:26</span><div class="q">“A importância do dermatologista é ter…”<small>Frase recomeçada depois</small></div><span class="chip auto">Corte</span></div>
+    <div class="row"><span class="t">2:35 – 2:51</span><div class="q">“A importância do dermatologista se faz identificar lesões…”<small>A frase está certa, mas repete a ideia do fechamento. Cortar?</small></div><span class="chip ask">Você decide</span></div>
+  </div>
+
+  <h2>Como é a prévia</h2>
+  <div class="pv">
+    <div class="phone" aria-hidden="true">
+      <div class="pop">No Outubro Rosa, novela fala sobre câncer de mama</div>
+      <div class="head"></div><div class="fig"></div>
+      <div class="cap">a pele pode revelar câncer de mama</div>
+    </div>
+    <ul>
+      <li>Cortes com a fala colada, sem pausas mortas.</li>
+      <li>Legendas amarelas, frase por frase, com os termos médicos certos.</li>
+      <li>Cor com o azul e o verde do seu estúdio.</li>
+      <li>Imagens que você aprovou, entrando e saindo com movimento.</li>
+      <li>Tudo ajustável antes de renderizar. Nada é publicado sem você mandar.</li>
+    </ul>
+  </div>
+
+  <h2>Imagens: o que pode usar</h2>
+  <p class="lede">No seu vídeo sobre a pele e o câncer de mama, a imagem da doença de Paget tem a marca d’água “shutterstock.com”. Isso quer dizer que é uma prévia de um banco de imagens pago, e usar sem comprar a licença pode gerar denúncia de direito autoral e derrubar o vídeo.</p>
+  <div class="tablebox">
+    <table class="lic">
+      <tr><td><span class="chip ask">Evite</span></td><td><strong>Imagem com marca d’água</strong> (Shutterstock, Getty, iStock, Adobe Stock). A marca indica que a licença não foi paga. O Claude avisa quando encontra uma e sugere outra.</td></tr>
+      <tr><td><span class="chip ask">Evite</span></td><td><strong>Imagem de busca do Google sem saber a origem.</strong> Aparecer no Google não quer dizer que é livre para usar.</td></tr>
+      <tr><td><span class="chip ask">Cuidado</span></td><td><strong>Foto de paciente.</strong> Só com autorização por escrito e sem nada que identifique a pessoa. Vale conferir também as regras do CFM sobre imagens de pacientes.</td></tr>
+      <tr><td><span class="chip auto">Pode</span></td><td><strong>Print de notícia</strong>, como a manchete da novela, citando o veículo. É uma citação, e o Claude coloca a fonte no post do blog.</td></tr>
+      <tr><td><span class="chip auto">Pode</span></td><td><strong>Imagens com licença aberta</strong>, como as do Wikimedia Commons, dando o crédito pedido. O Claude anota a licença e o crédito de cada uma.</td></tr>
+      <tr><td><span class="chip auto">Pode</span></td><td><strong>Bancos gratuitos</strong>, como Pexels e Unsplash, para imagens genéricas: uma laranja, uma mão, um consultório.</td></tr>
+      <tr><td><span class="chip auto">Pode</span></td><td><strong>Suas próprias imagens e ilustrações feitas para você.</strong> Ilustração gerada por IA só para coisas genéricas, nunca para mostrar uma doença.</td></tr>
+    </table>
+  </div>
+  <p class="lede" style="margin-top:1rem">Na lista de imagens, cada sugestão vem com a fonte e a licença. Se ficar na dúvida se pode usar uma imagem, não use e chama o Marco.</p>
+
+  <h2>Comandos</h2>
+  <div class="tablebox">
+    <table>
+      <tr><td><kbd>/editar-video</kbd></td><td>Edita o vídeo mais recente de <code>brutos</code>: cortes, legendas, imagens e prévia.</td></tr>
+      <tr><td><kbd>/broll</kbd></td><td>Procura imagens para um trecho, além das que você colocou em <code>imagens</code>. Ex.: “/broll no trecho da doença de Paget”.</td></tr>
+      <tr><td><kbd>/post</kbd></td><td>Escreve o post do blog a partir do vídeo aprovado. Fica em <code>posts</code> até o site existir.</td></tr>
+      <tr><td><kbd>/site</kbd></td><td>Cria o seu site passo a passo: domínio, Cloudflare, DNS e publicação. Depois, publica os posts novos.</td></tr>
+    </table>
+  </div>
+
+  <h2>Para o futuro</h2>
+  <p class="lede">Duas opções que ficam prontas para quando você quiser. Nenhuma delas é necessária para editar os vídeos.</p>
+  <div class="future">
+    <article>
+      <span class="tag">Opcional</span>
+      <h3>Vídeos sem gravar, com o seu avatar</h3>
+      <p>Você não precisa mais gravar nada, nem vídeo nem áudio. Só escreve ou aprova o roteiro, e o vídeo sai com a sua imagem e a sua voz: você aparece falando, com os lábios sincronizados com cada palavra, como um vídeo gravado de verdade.</p>
+      <p><strong>Uma vez só:</strong> sua voz é clonada no ElevenLabs, usando os vídeos que você já gravou como amostra, e seu avatar é criado no HeyGen a partir de uma selfie. As duas plataformas pedem que você confirme que é você.</p>
+      <p><strong>A cada vídeo:</strong></p>
+      <ol class="mini">
+        <li><strong>Roteiro.</strong> Você escreve, ou o Claude rascunha e você corrige.</li>
+        <li><strong>Áudio no ElevenLabs.</strong> O roteiro vira áudio com a sua voz clonada. Você não precisa falar nada.</li>
+        <li><strong>Vídeo no HeyGen.</strong> Esse áudio é enviado para o seu avatar, que fala com a boca sincronizada.</li>
+        <li><strong>O resto continua igual.</strong> O Claude coloca legendas, imagens e cores, e escreve o post do blog.</li>
+      </ol>
+      <p class="note">Como é conteúdo médico, o vídeo feito com avatar precisa ser marcado como gerado por IA no YouTube, Instagram e TikTok. Antes de começar, vale conferir as regras do CFM sobre isso. As duas plataformas são pagas; os preços a gente confere na hora de assinar.</p>
+    </article>
+    <article>
+      <span class="tag">Quando o site vier</span>
+      <h3>Seu site, com os posts dos vídeos</h3>
+      <p>Cada vídeo já gera um artigo escrito para aparecer nas buscas do Google e nas respostas do ChatGPT e de outras IAs. Eles ficam guardados em <code>posts</code> até o site existir.</p>
+      <p>Quando quiser o site, digite <kbd>/site</kbd>. O Claude te acompanha em cada tela, e no fim publica tudo sozinho.</p>
+      <ol class="mini">
+        <li><strong>Escolha e registre o domínio no <a href="https://registro.br" target="_blank" rel="noopener">registro.br</a>.</strong> O Claude sugere nomes com o seu nome profissional e confere quais estão livres. Você registra com o seu CPF e paga uma taxa anual pequena.</li>
+        <li><strong>Crie a conta na <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a> e escolha o plano Free.</strong> Na hora de adicionar o seu domínio, a Cloudflare oferece planos pagos. O gratuito já basta para o site.</li>
+        <li><strong>Troque o DNS no registro.br.</strong> A Cloudflare mostra dois endereços, terminados em <code>ns.cloudflare.com</code>. No registro.br, abra o seu domínio, vá em DNS, escolha “Alterar servidores DNS” e cole os dois. A troca pode levar algumas horas para valer.</li>
+        <li><strong>Crie a chave de acesso para o Claude.</strong> Na Cloudflare, em “Meu perfil → Tokens de API”, crie um token que só permite publicar o site. O Claude diz exatamente quais opções marcar. Você cola o token num arquivo que ele abre no Bloco de Notas, nunca na conversa.</li>
+        <li><strong>O Claude publica.</strong> Ele monta o site, liga o seu domínio e coloca os posts no ar com o seu nome, CRM e RQE. Depois, cada <kbd>/post</kbd> novo já pode ir direto para o site.</li>
+      </ol>
+    </article>
+  </div>
+
+  <section class="marco">
+    <h2>Qualquer dúvida, chama o Marco</h2>
+    <p>Na instalação, numa imagem que você não sabe se pode usar ou em qualquer passo que travar. O próprio Claude também vai lembrar você disso quando fizer sentido.</p>
+  </section>
+
+</main>
+</body>
+</html>
